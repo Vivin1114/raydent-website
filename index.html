@@ -73,6 +73,13 @@ nav a:hover { color: var(--lagoon); }
 
 header.scrolled { box-shadow: 0 10px 30px -18px rgba(8, 40, 36, .45); }
 
+/* holiday notice (shown by India date; removes itself from 2 Jan 2027) */
+.holiday { background: var(--lagoon-soft); border-bottom: 1px solid var(--line); }
+.holiday .wrap { display: flex; align-items: center; gap: 12px; padding-block: 12px; }
+.holiday-tag { flex: none; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--on-lagoon); background: var(--lagoon); border-radius: 999px; padding: 4px 10px; }
+.holiday p { font-weight: 500; color: var(--fg); }
+@media (max-width: 640px) { .holiday .wrap { align-items: flex-start; flex-direction: column; gap: 6px; } }
+
 /* hero */
 .hero { padding-block: 56px 64px; }
 .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
@@ -382,6 +389,23 @@ footer .wrap { display: grid; gap: 6px; }
 </header>
 
 <main id="top">
+  <aside class="holiday" id="holiday" aria-label="Holiday hours" hidden>
+    <div class="wrap">
+      <span class="holiday-tag">Holiday hours</span>
+      <p><span id="holiday-closed">Closed on Friday, 25 December 2026. </span>Open on New Year's Day, 1 January 2027, 9:30 am to 6:30 pm.</p>
+    </div>
+  </aside>
+  <script>
+  (function () {
+    try {
+      var d = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      var box = document.getElementById("holiday");
+      if (d >= "2027-01-02") return;
+      if (d >= "2026-12-26") document.getElementById("holiday-closed").remove();
+      box.hidden = false;
+    } catch (e) {}
+  })();
+  </script>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="intro">
